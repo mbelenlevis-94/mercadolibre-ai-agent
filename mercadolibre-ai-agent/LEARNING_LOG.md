@@ -100,3 +100,133 @@ mercadolibre-ai-agent/
 
 └── requirements.txt               (Dependencias Python)
 ---
+## Sábado 27 de Junio - DÍA 1 DE CÓDIGO ✅ COMPLETADO
+
+### 🎯 Tarea del Día
+Leer fundamentos de Agentes IA y crear primeros ejercicios Python ejecutables.
+
+### ✅ Logros Completados
+
+**Teoría (PDF - Secciones 1-3):**
+- ✅ Leí: "Introducción a los Agentes de IA"
+- ✅ Leí: "Arquitectura PEAS"
+- ✅ Leí: "Agentes Reactivos vs Deliberativos"
+- ✅ Tomé notas en `notas_lectura.md`
+
+**Código Python (Sábado):**
+- ✅ **Ejercicio 1:** Variables y tipos de datos
+  - Archivo: `ejercicio_1_variables.py`
+  - Tema: Agente Termostato (PEAS)
+  - Resultado: Programa ejecutable, lee temperatura y decide acción
+  
+- ✅ **Ejercicio 2:** Loops - Agente Reactivo
+  - Archivo: `ejercicio_2_loops.py`
+  - Tema: Simulación de 10 ciclos (percepción-decisión-acción)
+  - Resultado: Agente funciona 10 veces con temperaturas aleatorias
+
+### 📚 Conceptos Clave Aprendidos (Sábado)
+
+| Concepto | Definición | Aplicación |
+|----------|-----------|-----------|
+| **PEAS** | Performance, Environment, Actuators, Sensors | Marco para analizar agentes |
+| **Agente Reactivo** | Sin memoria, responde rápido a estímulos | Termostato, sensor automático |
+| **Variables** | Contenedores de datos (números, texto) | Guardar temperatura, estado |
+| **Condicionales (if/elif/else)** | Lógica de decisión del agente | Si temperatura < 18 → Calefacción |
+| **Loops (for)** | Repetir acciones múltiples veces | Simular 10 ciclos del agente |
+| **Diccionarios** | Guardar múltiples datos juntos | Resultado: {"temp": 22.5, "estado": "CÓMODO"} |
+| **f-strings** | Imprimir variables en texto | `f"Temperatura: {temperatura}°C"` |
+| **random.uniform()** | Generar números aleatorios | Simular lecturas de sensor variables |
+
+### 🧠 Dudas Resueltas (Sábado)
+
+| Duda | Respuesta |
+|------|----------|
+| ¿PowerShell vs CMD? | CMD es más fácil para venv en Windows |
+| ¿Dónde guardar archivos? | En carpeta correcta: `semana-1-python-basics/` |
+| ¿Qué es un loop? | Repetir código N veces sin escribirlo N veces |
+| ¿Cómo agente percibe? | Variables como sensores (temperatura_actual) |
+| ¿Cómo agente decide? | Condicionales (if/elif/else) |
+| ¿Cómo agente actúa? | Print, variables, diccionarios guardan resultado |
+
+### 📊 Código Ejecutado (Comprobado ✅)
+
+**Ejercicio 1:**
+Temperatura actual: 22.5°C
+
+Rango cómodo: 18°C a 25°C
+
+Estado: ✅ CÓMODO
+
+Acción: SISTEMA INACTIVO
+
+es_confortable: True
+
+**Ejercicio 2 (10 ciclos - ejemplo):**
+[Ciclo  1] 🔥 Temp: 16.3°C → CALEFACCIÓN ON
+
+[Ciclo  2] ✅ Temp: 21.8°C → INACTIVO
+
+[Ciclo  3] ❄️ Temp: 26.5°C → AIRE ACONDICIONADO ON
+
+... (7 ciclos más)
+
+### 📚 Recursos Utilizados
+- PDF: Fundamentos_Agentes_IA_Fase1.pdf (Secciones 1-3)
+- Editor: VS Code
+- Lenguaje: Python 3.14.5
+- Control de versiones: Git
+
+### 📝 Commits Realizados (Sábado)
+1. `git commit -m "Semana 1: Ejercicios Python 1-2 (variables, loops)"`
+   - Agregó: 2 archivos Python + notas de lectura
+   - Líneas: 233 insertadas
+
+### 💪 Motivación: ⭐⭐⭐⭐⭐ (10/10)
+
+**Por qué:** Pasé de "entender teoría" a "código ejecutándose". Vi mi primer agente funcionando en pantalla. Python no es mágico, es lógica. Confianza: 📈📈
+
+### 🎯 Próximas Metas
+- [ ] **Domingo (mañana):** Ejercicios 3-4 (PEAS, clasificación agentes)
+- [ ] **Domingo:** Proyecto Mini 1 - Termostato Deliberativo (agente con memoria)
+- [ ] **Fin de semana:** Tercer commit a Git
+- [ ] **Próxima semana:** Semana 2 - Agentes básicos + OOP
+
+---
+
+## Resumen Conceptual - Semana 1
+
+### Agente = Percibe + Decide + Actúa
+SENSORES (Input) → LÓGICA (Decisión) → ACTUADORES (Output)
+
+temperatura_actual  → if/elif/else    → print(acción)
+
+random.uniform()    → Condicionales   → Variables, diccionarios
+
+### Mi Primer Agente (Termostato)
+
+```python
+# PERCEPCIÓN
+temperatura = 22.5
+
+# DECISIÓN
+if temperatura < 18:
+    accion = "CALEFACCIÓN"
+elif temperatura > 25:
+    accion = "A/C"
+else:
+    accion = "INACTIVO"
+
+# ACCIÓN
+print(accion)
+```
+
+### Diferencia Reactivo vs Deliberativo
+
+- **Reactivo:** Ve → Actúa (rápido, sin memoria)
+- **Deliberativo:** Ve → Piensa → Actúa (lento, con memoria, próximo)
+
+---
+
+**Estado Actual:** 2 ejercicios completados, 2 commits realizados, confianza en aumento.
+
+**Siguiente:** Domingo = Proyecto Mini 1 (Agente Deliberativo) ✨z
