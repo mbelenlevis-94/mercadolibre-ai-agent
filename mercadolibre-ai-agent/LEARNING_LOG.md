@@ -229,4 +229,61 @@ print(accion)
 
 **Estado Actual:** 2 ejercicios completados, 2 commits realizados, confianza en aumento.
 
-**Siguiente:** Domingo = Proyecto Mini 1 (Agente Deliberativo) ✨z
+**Siguiente:** Domingo = Proyecto Mini 1 (Agente Deliberativo) ✨
+## Domingo 28 de Junio - TURNO MAÑANA ✅ COMPLETADO
+
+### 🎯 Tarea del Turno
+Ejercicios 3-4: Clasificador de Productos (Reactivo e Inteligente). Resolución de problema de venv.
+
+### ✅ Logros Completados
+
+**Problema Resuelto:**
+- ❌ venv estaba fuera de mercadolibre-ai-agent/
+- ✅ Solución: Usar `..` para subir carpeta
+- ✅ Comando permanente: `..\venv\Scripts\activate`
+
+**Código Ejecutado:**
+- ✅ **Ejercicio 3:** Clasificador Reactivo
+  - Archivo: `ejercicio_3_clasificador.py`
+  - Procesa: 5 productos, los clasifica en categorías
+  - Resultado: ELECTRÓNICA (3), ROPA (2)
+  
+- ✅ **Ejercicio 4:** Clasificador Inteligente (Deliberativo)
+  - Archivo: `ejercicio_4_clasificador_inteligente.py`
+  - Nuevos conceptos: Clases (OOP), métodos, atributos
+  - APRENDE de errores: accuracy 80% → 83.3%
+  - Mantiene memoria: `self.patrones`, `self.historial`
+
+### 📚 Conceptos Clave (Turno Mañana)
+
+| Concepto | Definición | Aplicación |
+|----------|-----------|-----------|
+| **OOP (Programación Orientada a Objetos)** | Organizar código en clases y objetos | ClasificadorInteligente |
+| **Clases** | Plantilla para crear objetos | `class ClasificadorInteligente:` |
+| **Métodos** | Funciones dentro de una clase | `def clasificar()`, `def aprender()` |
+| **Atributos** | Propiedades del objeto | `self.historial`, `self.patrones` |
+| **Constructor (__init__)** | Inicializa el objeto | `def __init__(self):` |
+| **Self** | Referencia al objeto mismo | `self.historial = []` |
+| **Memoria** | Guardar información entre ciclos | Agente deliberativo |
+| **Aprendizaje** | Mejorar con experiencia | Accuracy: 80% → 83% |
+
+### 📊 Comparación: Ejercicio 3 vs 4
+
+| Aspecto | Ejercicio 3 (Reactivo) | Ejercicio 4 (Deliberativo) |
+|--------|----------------------|--------------------------|
+| Memoria | ❌ No | ✅ Sí |
+| Aprende | ❌ No | ✅ Sí |
+| Mejora | ❌ No | ✅ Sí (80% → 83%) |
+| Complejidad | Baja | Media (OOP) |
+| Real para MELI | ✅ Parcialmente | ✅ Completamente |
+
+### 💪 Motivación: ⭐⭐⭐⭐⭐ (10/10)
+
+**Por qué:** Pasé de variables simples (Ejercicio 1) a CLASES QUE APRENDEN (Ejercicio 4). Entendí por primera vez cómo un agente de verdad mejora. El clasificador inteligente es REAL: MercadoLibre lo hace diariamente.
+
+### 🎯 Próximo: TURNO TARDE
+- Proyecto Mini 1: Agente Clasificador profesional
+- Interfaz mejorada + análisis de errores
+- Commit final del día
+
+---
