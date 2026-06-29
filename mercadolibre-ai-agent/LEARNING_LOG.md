@@ -230,60 +230,200 @@ print(accion)
 **Estado Actual:** 2 ejercicios completados, 2 commits realizados, confianza en aumento.
 
 **Siguiente:** Domingo = Proyecto Mini 1 (Agente Deliberativo) ✨
-## Domingo 28 de Junio - TURNO MAÑANA ✅ COMPLETADO
 
-### 🎯 Tarea del Turno
-Ejercicios 3-4: Clasificador de Productos (Reactivo e Inteligente). Resolución de problema de venv.
+## Domingo 28 de Junio - TURNO COMPLETO ✅ 100% COMPLETADO
 
-### ✅ Logros Completados
+### 🎯 Tareas del Día
+- **Turno Mañana (2h):** Ejercicios 3-4, Resolución de venv, Introducción a REGEX
+- **Turno Tarde (4h):** Proyecto Mini 1 - Agente Clasificador Profesional
 
-**Problema Resuelto:**
+### ✅ TURNO MAÑANA - LOGROS
+
+**Problema de venv RESUELTO:**
 - ❌ venv estaba fuera de mercadolibre-ai-agent/
-- ✅ Solución: Usar `..` para subir carpeta
-- ✅ Comando permanente: `..\venv\Scripts\activate`
+- ✅ Solución: `..\venv\Scripts\activate` (subir carpeta)
+- ✅ Workflow definitivo establecido
 
-**Código Ejecutado:**
-- ✅ **Ejercicio 3:** Clasificador Reactivo
-  - Archivo: `ejercicio_3_clasificador.py`
-  - Procesa: 5 productos, los clasifica en categorías
-  - Resultado: ELECTRÓNICA (3), ROPA (2)
-  
-- ✅ **Ejercicio 4:** Clasificador Inteligente (Deliberativo)
-  - Archivo: `ejercicio_4_clasificador_inteligente.py`
-  - Nuevos conceptos: Clases (OOP), métodos, atributos
-  - APRENDE de errores: accuracy 80% → 83.3%
-  - Mantiene memoria: `self.patrones`, `self.historial`
+**Ejercicio 3: Clasificador Reactivo**
+- Archivo: `ejercicio_3_clasificador.py`
+- Concepto: Busca palabras clave → Clasifica
+- BUG encontrado: "lg" dentro de "algodón" → falso positivo
+- Solución: REGEX (palabras exactas, no substrings)
 
-### 📚 Conceptos Clave (Turno Mañana)
+**Ejercicio 4: Clasificador Inteligente (Deliberativo)**
+- Archivo: `ejercicio_4_clasificador_inteligente.py`
+- Nuevos conceptos: **OOP (Clases, métodos, atributos)**
+- Aprendizaje: Accuracy 80% → 83.3%
+- Memoria: `self.patrones_aprendidos`, `self.historial`
+
+**REGEX Implementado:**
+```python
+import re
+patron = r'\b' + palabra + r'\b'
+if re.search(patron, texto.lower()):
+    # Encontró palabra completa (no substring)
+```
+
+### ✅ TURNO TARDE - PROYECTO MINI 1
+
+**Archivo:** `proyecto_mini_1_clasificador_profesional.py`
+
+**Componentes:**
+
+1. **Clase `ClasificadorProfesional`**
+   - Constructor (`__init__`): Inicializa memoria, datos, categorías
+   - `_buscar_con_regex()`: Busca palabras exactas
+   - `clasificar()`: Clasifica con inteligencia (memoria + palabras clave)
+   - `procesar_producto()`: Procesa completo (clasifica + registra + aprende)
+   - `calcular_metricas()`: Calcula accuracy
+   - `reporte_detallado()`: Genera reporte profesional
+
+2. **Atributos (Memoria del agente)**
+   - `self.nombre`: Identificación del agente
+   - `self.fecha_creacion`: Timestamp
+   - `self.historial`: Lista de todas las clasificaciones
+   - `self.patrones_aprendidos`: Diccionario de palabras aprendidas
+   - `self.errores`: Lista de errores cometidos
+   - `self.categorias`: Palabras clave por categoría
+
+3. **Flujo Mental del Agente**
+Ver producto
+
+↓
+
+¿Aprendí algo parecido? (memoria)
+
+↓ SÍ → Usar memoria
+
+↓ NO → Buscar en palabras clave (con REGEX)
+
+↓
+
+Clasificar
+
+↓
+
+¿Me equivoqué? (comparar con real)
+
+↓ SÍ → APRENDER este patrón
+
+↓ NO → Continuar sin aprender
+
+↓
+
+Registrar en historial
+4. **Ejecución (2 fases)**
+   - **FASE 1:** Entrenar con 5 productos conocidos
+   - **FASE 2:** Probar con 2 productos nuevos
+   - **RESULTADO:** Agente mejora y demuestra aprendizaje
+
+### 📚 Conceptos Clave Aprendidos (Domingo)
 
 | Concepto | Definición | Aplicación |
 |----------|-----------|-----------|
-| **OOP (Programación Orientada a Objetos)** | Organizar código en clases y objetos | ClasificadorInteligente |
-| **Clases** | Plantilla para crear objetos | `class ClasificadorInteligente:` |
-| **Métodos** | Funciones dentro de una clase | `def clasificar()`, `def aprender()` |
-| **Atributos** | Propiedades del objeto | `self.historial`, `self.patrones` |
-| **Constructor (__init__)** | Inicializa el objeto | `def __init__(self):` |
-| **Self** | Referencia al objeto mismo | `self.historial = []` |
-| **Memoria** | Guardar información entre ciclos | Agente deliberativo |
-| **Aprendizaje** | Mejorar con experiencia | Accuracy: 80% → 83% |
+| **OOP (Programación Orientada a Objetos)** | Organizar código en clases con estado y comportamiento | ClasificadorProfesional |
+| **Clase** | Molde para crear objetos | class ClasificadorProfesional |
+| **Constructor (__init__)** | Método que corre al crear un objeto | Inicializa memoria |
+| **self** | Referencia al objeto mismo | self.historial, self.nombre |
+| **Atributos** | Propiedades del objeto | self.*, guardan datos |
+| **Métodos** | Funciones dentro de la clase | clasificar(), aprender() |
+| **REGEX** | Expresiones regulares para búsqueda precisa | r'\bpalabra\b' |
+| **\b (límite de palabra)** | Patrón REGEX para palabra completa | Evita "lg" en "algodón" |
+| **Agente Deliberativo** | Toma decisiones informadas usando memoria | Mejora con experiencia |
+| **Aprendizaje por error** | Guarda patrones cuando se equivoca | Accuracy: 80% → 83% |
 
-### 📊 Comparación: Ejercicio 3 vs 4
+### 🧠 Comprensión Demostrada
 
-| Aspecto | Ejercicio 3 (Reactivo) | Ejercicio 4 (Deliberativo) |
-|--------|----------------------|--------------------------|
-| Memoria | ❌ No | ✅ Sí |
-| Aprende | ❌ No | ✅ Sí |
-| Mejora | ❌ No | ✅ Sí (80% → 83%) |
-| Complejidad | Baja | Media (OOP) |
-| Real para MELI | ✅ Parcialmente | ✅ Completamente |
+**Preguntas de validación (respondidas sin mirar docs):**
 
-### 💪 Motivación: ⭐⭐⭐⭐⭐ (10/10)
+1. ¿Quién es `__init__`?
+   - ✅ Constructor que inicializa memoria, datos, diccionario
 
-**Por qué:** Pasé de variables simples (Ejercicio 1) a CLASES QUE APRENDEN (Ejercicio 4). Entendí por primera vez cómo un agente de verdad mejora. El clasificador inteligente es REAL: MercadoLibre lo hace diariamente.
+2. ¿Qué es `self.historial`?
+   - ✅ Lista vacía que se llena con cada producto procesado
 
-### 🎯 Próximo: TURNO TARDE
-- Proyecto Mini 1: Agente Clasificador profesional
-- Interfaz mejorada + análisis de errores
-- Commit final del día
+3. ¿Cómo aprende el agente?
+   - ✅ Mediante experiencia; si se equivoca, aprende y guarda en memoria
+
+4. ¿Por qué REGEX?
+   - ✅ Permite buscar palabras exactas y aisladas (no substrings)
+
+5. ¿Flujo completo?
+   - ✅ Ver → buscar memoria → buscar palabras clave → clasificar → si error aprender → registrar
+
+**Puntuación: 48/50 (96% de comprensión)** ✅
+
+### 📊 Commits del Día (Domingo)
+
+1. `git commit -m "Semana 1: Ejercicios 3-4 (Clasificador Reactivo e Inteligente)"`
+2. `git commit -m "LEARNING_LOG: Domingo mañana completado - Ejercicios 3-4 + OOP"`
+3. `git commit -m "Proyecto Mini 1: Clasificador Profesional con OOP, REGEX, Memoria y Aprendizaje"`
+
+**Total commits Domingo: 3**
+**Total líneas de código: ~600 líneas**
+
+### 💪 Motivación Domingo
+
+⭐⭐⭐⭐⭐ (10/10)
+
+**Por qué:** 
+- Pasé de "entiendo conceptos" a "construyo sistemas que aprenden"
+- Código profesional, no ejercicios de libro
+- Entendí OOP de verdad (no solo memoricé)
+- Resolví bugs reales (venv, REGEX)
+- Portfolio profesional completado para Semana 1
+
+### 🎯 Resumen Semana 1 Completa
+
+**Viernes:**
+- ✅ Setup profesional
+- ✅ Git + venv + estructura
+
+**Sábado:**
+- ✅ Teoría PEAS
+- ✅ Ejercicios 1-2 (Python básico)
+- ✅ Conceptos de agentes
+
+**Domingo:**
+- ✅ Ejercicios 3-4 (Clasificadores)
+- ✅ OOP + REGEX
+- ✅ Proyecto Mini 1 (profesional)
+- ✅ Comprensión validada
+
+### 📊 Estadísticas Semana 1
+
+- **Archivos creados:** 7 Python + 4 Markdown = 11 total
+- **Líneas de código:** ~800 líneas
+- **Commits:** 6 commits documentados
+- **Conceptos aprendidos:** 20+ conceptos clave
+- **Ejercicios completados:** 4 ejercicios + 1 proyecto
+- **Bugs resueltos:** 3 (venv, substring, estructura)
+- **Herramientas dominadas:** Git, Python, OOP, REGEX, Markdown
+
+### 🚀 Próxima Semana (Semana 2)
+
+**Tema:** Agentes Básicos + OOP Avanzado
+- Terminología oficial (Percepción, Decisión, Acción)
+- Herencia en clases
+- Polimorfismo
+- Proyecto Mini 2: Agente más complejo
+
+### 💡 Lecciones Aprendidas
+
+1. **Copiar y pegar ≠ Aprendizaje** → Necesito ENTENDER cada línea
+2. **Debug es aliado** → "lg" en "algodón" me enseñó REGEX
+3. **OOP es poder** → El agente tiene memoria, aprende, mejora
+4. **Portfolio > Teoría** → Código real > ejercicios de libro
+5. **Git es profesionalismo** → Cada commit cuenta la historia
+
+### ✨ Conclusión
+
+**Semana 1 = Transformación completa**
+
+De "¿Qué es un agente?" a "Construí un agente que aprende y mejora"
+
+El código está listo para portfolio. La comprensión es real.
+
+**Próximo objetivo:** Escalar a problemas más complejos (Semana 2+)
 
 ---
