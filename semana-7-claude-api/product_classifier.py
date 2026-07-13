@@ -69,3 +69,29 @@ for _, fila in muestra.iterrows():
 df_resultados = pd.DataFrame(resultados)
 df_resultados.to_csv("semana-7-claude-api/clasificacion_claude.csv", index=False)
 print(f"\n✅ Resultados guardados: clasificacion_claude.csv")
+def clasificar_producto_v2(descripcion):
+    respuesta = cliente.messages.create(
+        model="claude-sonnet-4-5",
+        max_tokens=20,
+        system="""Sos un clasificador de productos de indumentaria deportiva de una tienda argentina.
+Categorías posibles: Calzado, Pantalón, Campera, Remera, Gorra, Accesorios, Otro.
+
+Ejemplos:
+- "ZAPA CRISIS SS XKSG DC" → Calzado
+- "PANTA RIPPA CHARGE GRIS RU" → Pantalón
+- "CAMP PRUFFEN SERIE 2 RUSTY" → Campera
+- "GORRA 59FIFTY PADRES NEW" → Gorra
+
+Respondé SOLO con la categoría, una palabra.""",
+        messages=[
+            {"role": "user", "content": f"Clasificá: '{descripcion}'"}
+        ]
+    )
+    return respuesta.content[0].text.strip()
+
+# Reprobamos el caso que había fallado
+resultado_v2 = clasificar_producto_v2("CAMP PRUFFEN SERIE 2 RUSTY")
+print(f"🧠 Pensamiento [Iteración v2]:")
+print(f"   - Producto: CAMP PRUFFEN SERIE 2 RUSTY")
+print(f"   - Clasificación v1 (sin ejemplos): Calzado ❌")
+print(f"   - Clasificación v2 (con ejemplos): {resultado_v2}")
