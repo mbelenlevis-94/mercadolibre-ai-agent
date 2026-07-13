@@ -5,7 +5,7 @@ class Notificador:
         self.destinatario = destinatario
 
     def enviar(self, mensaje):
-        pass  # cada hijo sobrescribe esto (override)
+         raise NotImplementedError  # cada hijo sobrescribe esto (override)
 
 
 class NotificadorEmail(Notificador):
@@ -23,12 +23,17 @@ class NotificadorPush(Notificador):
     def enviar(self, mensaje):
         print(f"🔔 {self.destinatario}, tenés una notificación: {mensaje}")
 
+class NotificadorTelegram(Notificador):
+    def enviar(self, mensaje):
+        print(f"Enviar mensaje a {self.destinatario}: {mensaje[:50]}")
+
 
 # --- Demostración del polimorfismo ---
 canales = [
     NotificadorEmail("belen@mail.com"),
     NotificadorWhatsApp("+54 11 3217-1980"),
-    NotificadorPush("App Mercado Libre")
+    NotificadorPush("App Mercado Libre"),
+    NotificadorTelegram("MiAliasEsBelen")
 ]
 
 for canal in canales:

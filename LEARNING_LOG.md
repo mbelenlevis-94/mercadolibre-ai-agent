@@ -427,3 +427,304 @@ El código está listo para portfolio. La comprensión es real.
 **Próximo objetivo:** Escalar a problemas más complejos (Semana 2+)
 
 ---
+## Miércoles - Semana 2
+
+### 🎯 Completado
+- ✅ Ejercicio 1: Herencia
+- ✅ Validación: 9/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Herencia (clase padre/hijo) | 9/10 ✅ |
+| super() | 9/10 ✅ |
+
+### 💻 Archivos creados
+- ejercicio_1_herencia.py
+
+### 📊 Commits realizados
+1. git commit -m "Ejercicio 1: Herencia - Clases padre e hijo, super()"
+
+### 🧠 Observaciones
+- Primer contacto con jerarquías de clases (Agente → ClasificadorProductos, AgenteSoporte, AgenteFraude)
+- Buena comprensión de reutilización de código vía herencia
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (9/10)
+Porque: arrancó Semana 2 con base sólida tras cerrar Semana 1 al 100%
+
+---
+
+## Jueves - Semana 2
+
+### 🎯 Completado
+- ✅ Ejercicio 2: Polimorfismo
+- ✅ Validación: 10/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Polimorfismo | 10/10 ✅ |
+| Herencia vs Polimorfismo | 9/10 ✅ |
+
+### 💻 Archivos creados
+- ejercicio_2_polimorfismo.py (extendido con NotificadorTelegram)
+
+### 📊 Commits realizados
+1. git commit -m "Ejercicio 2: Polimorfismo - Sobrescritura de métodos"
+
+### 🧠 Observaciones
+- Extendió el ejercicio agregando NotificadorTelegram sin ayuda, sin tocar código existente — aplicó Open/Closed de forma intuitiva
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (10/10)
+Porque: resolvió sola la extensión del ejercicio (canal nuevo) demostrando pensamiento escalable
+
+---
+
+## Viernes - Semana 2
+
+### 🎯 Completado
+- ✅ Ejercicio 3: Encapsulación
+- ✅ Validación: 8/10 → 9/10 (tras corrección) ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Encapsulación (público/protegido/privado) | 9/10 ✅ |
+| Name mangling | 8/10 ✅ |
+
+### 💻 Archivos creados
+- ejercicio_3_encapsulacion.py
+
+### 📊 Commits realizados
+1. git commit -m "Ejercicio 3: Encapsulacion - Atributos publicos, protegidos y privados"
+
+### 🧠 Observaciones
+- Mezcló inicialmente "punto de control único" con casos de uso al aplicar una regla nueva
+- Cerró el concepto con criterio propio: identificó que sin encapsulación cualquier parte del código podría romper la regla de negocio ("sino sería un lío")
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (9/10)
+Porque: llegó por su cuenta a la idea central de encapsulación tras la corrección.
+
+## Sábado - Semana 2 (Cierre)
+
+### 🎯 Completado
+- ✅ Proyecto Mini 2: Jerarquía de Agentes
+- ✅ AgenteAtencionCliente (reembolso/estafa/urgente + reincidencia 3+)
+- ✅ AgenteInventario (stock < 10, alta rotación > 70 ventas/semana - criterio MELI)
+- ✅ AgenteVentas (caída ≤ -20%, pico ≥ 40% - criterio MELI)
+- ✅ Demostración integrada con los 3 agentes (polimorfismo real)
+- ✅ Validación general: 9/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Herencia + Polimorfismo integrados | 9/10 ✅ |
+| Contrato de firma uniforme (procesar(self, dato)) | 9/10 ✅ |
+| Encapsulación (atributos privados por agente) | 9/10 ✅ |
+| Diferencia clase vs instancia | 9/10 ✅ |
+| Reflexión auditable (🧠 Pensamiento) | 10/10 ✅ |
+
+### 💻 Archivos creados
+- proyecto_mini2_jerarquia_agentes.py (4 clases: AgenteAnalisis + 3 hijos + demo integrada)
+
+### 📊 Commits realizados
+1. git commit -m "Proyecto Mini 2: Jerarquia de Agentes - Herencia, Polimorfismo, Encapsulacion y Reflexion Auditable"
+
+### 🧠 Observaciones
+- Detectó por su cuenta que la firma de procesar() no coincidía entre padre e hijo, rompiendo el contrato de polimorfismo — corregido con dato como diccionario único
+- Aportó umbrales reales de MELI (alta rotación >70, caída de ventas ≥20%, pico ≥40%), mejorando la fidelidad del simulacro
+- Confundió inicialmente clase con instancia en un loop; corregido y bien incorporado
+- Propuso con criterio propio la estructura de un solo archivo con secciones separadas por prolijidad y visión de portfolio
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (10/10)
+Porque: cerró Semana 2 completa integrando los 3 conceptos con datos reales de la industria y detectando errores de diseño por cuenta propia.
+## Martes - Semana 3-4
+
+### 🎯 Completado
+- ✅ Product Analyzer (primera versión): limpieza + análisis con datos reales
+- ✅ Validación: 9/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Lectura de Excel con Pandas (pd.read_excel) | 9/10 ✅ |
+| Limpieza de datos (columnas nulas, encoding, categorías) | 9/10 ✅ |
+| Rutas relativas (por qué el script necesita la ruta completa) | 10/10 ✅ |
+| value_counts() y apply() en Pandas | 9/10 ✅ |
+| Debugging real: venv, terminal PS vs CMD, rutas de archivo | 9/10 ✅ |
+
+### 💻 Archivos creados
+- semana-3-4-datos-apis/product_analyzer.py
+- semana-3-4-datos-apis/Planilla_Lince_Limpia.xlsx (dato real de negocio)
+- ventas_limpio.csv (generado)
+- resumen_por_grupo.csv (generado)
+
+### 📊 Commits realizados
+1. git commit -m "Product Analyzer: limpieza y analisis de ventas reales con Pandas"
+
+### 🧠 Observaciones
+- Trabajó con datos reales de un negocio (no simulados), tomando decisiones de limpieza con criterio profesional: eliminó columnas 100% vacías en vez de rellenar con datos falsos, corrigió categorías solo cuando tenía certeza del dato real
+- Resolvió de forma autónoma 3 errores técnicos reales en secuencia: terminal PowerShell vs CMD, módulo no instalado en venv, ruta relativa incorrecta — cada uno diagnosticado y corregido sin frustrarse
+- Resultado del análisis: REM-H como categoría líder (43 operaciones), E-COM representa solo 7.6% de las ventas vs 92.4% físico — detectó oportunidad de crecimiento digital
+- Ajuste de precisión numérica en la interpretación de negocio (45% no es "mitad y mitad")
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (10/10)
+Porque: pasó de datos simulados a un análisis real de negocio, con debugging genuino de principio a fin — esto ya es material de portfolio real, no solo un ejercicio de clase.
+## Martes - Semana 3-4 (continuación)
+
+### 🎯 Completado
+- ✅ API Explorer: consumo de API pública real con manejo de errores
+- ✅ Validación: 8/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| requests.get() + try/except (Timeout, HTTPError, RequestException) | 9/10 ✅ |
+| respuesta.json() → estructura de datos (lista de diccionarios) | 7/10 ✅ |
+| Unificación de fuentes de datos en Pandas (Excel, API, dict manual → mismo DataFrame) | 7/10 ✅ |
+| Variables de umbral como buena práctica (legibilidad) | 10/10 ✅ |
+
+### 💻 Archivos creados
+- semana-3-4-datos-apis/api_explorer.py
+- productos_api.csv (generado)
+
+### 📊 Commits realizados
+1. git commit -m "API Explorer: consumo de API externa con manejo de errores y analisis Pandas"
+
+### 🧠 Observaciones
+- Primera API real consumida de punta a punta, con manejo de errores incluido (no solo camino feliz)
+- Pendiente reforzar: la idea de que Excel, API y diccionarios manuales terminan en la misma estructura antes de llegar a Pandas — la fuente cambia, el procesamiento después es igual
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (9/10)
+Porque: cerró un día muy completo — pasó de datos reales de Excel a una API externa real, con debugging autónomo y manejo de errores profesional en ambos casos.
+
+## Miércoles - Semana 5-6
+
+### 🎯 Completado
+- ✅ Servidor Flask básico: 4 rutas funcionando
+- ✅ Validación: 6/10 → reforzado con corrección ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Flask (servidor que queda escuchando pedidos) | 9/10 ✅ |
+| @app.route (decorador, mapea URL → función) | 9/10 ✅ |
+| Parámetros en la URL (<nombre>) | 8/10 ✅ |
+| Código HTTP 404 devuelto explícitamente | 7/10 ✅ |
+| Diferencia entre modificar ruta existente vs. crear ruta nueva | 6/10 ✅ (corregido en el momento) |
+
+### 💻 Archivos creados
+- semana-5-6-backend-ml/servidor_basico.py
+
+### 📊 Commits realizados
+1. git commit -m "Servidor Flask basico: rutas, parametros de URL y manejo de error 404"
+
+### 🧠 Observaciones
+- Primer contacto con un programa que "no termina solo" (servidor persistente) — entendido con claridad
+- Confundió inicialmente "agregar ruta nueva" con "modificar ruta existente"; corregido con ejemplo concreto y ejecutado con éxito
+- Conectó el código 404 con raise_for_status() de Semana 3-4 por su cuenta
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (9/10)
+Porque: primer servidor Flask funcionando de punta a punta, con manejo de errores y 4 rutas distintas operativas.
+## Miércoles - Semana 5-6 (continuación)
+
+### 🎯 Completado
+- ✅ SQLite conectado a Flask: base de datos real reemplazando el diccionario simulado
+- ✅ Validación: 8/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| SQLite (persistencia real vs. memoria) | 9/10 ✅ |
+| CREATE TABLE IF NOT EXISTS | 9/10 ✅ |
+| INSERT, SELECT, fetchone(), fetchall() | 8/10 ✅ |
+| Lógica de "insertar solo si está vacío" (COUNT) | 7/10 ✅ |
+| SQL Injection y por qué usar ? como placeholder | 8/10 ✅ (preguntó en vez de asumir) |
+
+### 💻 Archivos creados
+- semana-5-6-backend-ml/servidor_sqlite.py
+- semana-5-6-backend-ml/inventario.db (generado)
+
+### 📊 Commits realizados
+1. git commit -m "SQLite + Flask: base de datos real conectada al servidor, con proteccion SQL injection"
+
+### 🧠 Observaciones
+- Buena práctica: en vez de asumir o inventar qué era SQL Injection, preguntó directamente — se le explicó con ejemplo concreto (DROP TABLE) y quedó bien entendido
+- Pequeña confusión en el orden del mecanismo de "no duplicar datos" (CREATE TABLE vs COUNT), corregida en el momento
+- Buena decisión técnica: creó un archivo nuevo (servidor_sqlite.py) en vez de sobrescribir el anterior, conservando ambas versiones como referencia
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (9/10)
+Porque: pasó de datos simulados en memoria a una base de datos real persistente en un solo día, entendiendo además un concepto de seguridad real (SQL Injection)
+
+## Jueves - Semana 5-6 (Bloque 1: ML básico)
+
+### 🎯 Completado
+- ✅ Clasificador de Alta Rotación con scikit-learn (DecisionTreeClassifier)
+- ✅ Validación: 6/10 (con 2 correcciones conceptuales importantes)
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| ML supervisado (features + etiquetas → modelo → predicción) | 7/10 ✅ |
+| fit() y predict() | 8/10 ✅ |
+| Diferencia entre regla manual y regla aprendida por ML | 7/10 (reforzar) |
+| export_text() para visualizar el árbol de decisión | 8/10 ✅ |
+| Por qué la regla manual sigue siendo mejor para patrones simples/auditables | 6/10 (reforzar) |
+
+### 💻 Archivos creados
+- semana-5-6-backend-ml/clasificador_rotacion_ml.py
+
+### 📊 Commits realizados
+1. git commit -m "Clasificador ML: arbol de decision para prediccion de alta rotacion"
+
+### 🧠 Observaciones
+- Buena intuición práctica en todas las respuestas, pero faltó profundidad en el "por qué" de fondo: un umbral de ML (17.50) es un artefacto matemático de los datos de entrenamiento, no un criterio de negocio como el umbral manual (10)
+- Punto a reforzar: la regla manual no es "provisoria hasta tener más datos para ML" — sigue siendo la mejor opción cuando el patrón es simple y auditable, independientemente de la cantidad de datos
+- Comparó correctamente la regla del árbol (stock <= 17.50) con la regla manual de AgenteInventario (stock < 10 AND ventas > 70), detectando que el modelo solo usó 1 de las 2 variables disponibles
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (8/10)
+Porque: primer contacto con ML aplicado a datos propios (simulados a partir del contexto real de Lince), con comparación directa y crítica frente a las reglas manuales ya dominadas
+## Viernes - Semana 5-6 (Cierre) — Proyecto Integrador: Recommender API
+
+### 🎯 Completado
+- ✅ Ajuste de base de datos (columna ventas_semana + tabla recomendaciones)
+- ✅ Modelo ML integrado con datos reales de SQLite
+- ✅ Recommender API completo: Flask + SQLite + ML funcionando en conjunto
+- ✅ Ruta /recomendar/<nombre> y /historial operativas
+- ✅ Validación general: 7.5/10 ✅
+
+### 📚 Conceptos aprendidos
+| Concepto | Comprensión |
+|----------|-------------|
+| Arquitectura integrada (Flask + SQLite + ML) | 9/10 ✅ |
+| Entrenar el modelo una sola vez al arrancar (no en cada pedido) | 10/10 ✅ |
+| ALTER TABLE / UPDATE en SQLite | 8/10 ✅ |
+| Los 4 lugares a tocar al agregar una variable nueva al modelo | 8/10 ✅ (con guía) |
+| Diferencia entre "aprendizaje" (ML) y "memoria" (agentes conversacionales) | 8/10 ✅ |
+| Rol del analista: auditar el modelo contra la regla de negocio real | 7/10 ✅ |
+
+### 💻 Archivos creados
+- semana-5-6-backend-ml/ajustar_db.py
+- semana-5-6-backend-ml/recommender_api.py
+
+### 📊 Commits realizados
+1. git commit -m "Recommender API: integracion de Flask, SQLite y ML para prediccion de rotacion"
+
+### 🧠 Observaciones
+- Detectó por cuenta propia el caso real de "teclado" (stock bajo, ventas bajas) donde el modelo predijo distinto a lo que diría la regla manual completa — conectó esto directamente con la limitación de "pocos datos de entrenamiento" vista el jueves
+- Buena práctica descubierta: antes de agregar una columna nueva a la base, revisar si ya existe (el caso de "precio", que ya estaba desde el Miércoles)
+- Distinguió con ayuda la diferencia entre "aprendizaje" de un modelo ML y "memoria" de un agente conversacional — dos conceptos que sonaban parecidos pero son de dominios distintos
+- Mostró interés genuino en mejorar la forma de formular preguntas técnicas — buena señal de autoconciencia sobre su propio proceso de aprendizaje
+
+### 💪 Motivación
+⭐⭐⭐⭐⭐ (10/10)
+Porque: cerró el proyecto más grande del programa hasta ahora, integrando 3 tecnologías distintas en un sistema funcional de punta a punta, con capacidad de auditar críticamente las limitaciones del propio modelo que construyó
