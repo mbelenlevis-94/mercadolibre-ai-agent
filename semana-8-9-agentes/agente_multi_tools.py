@@ -14,31 +14,55 @@ cliente = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 # ════════════════════════════════════════
 
 def consultar_stock(nombre_producto):
-    conexion = sqlite3.connect("semana-5-6-backend-ml/inventario.db")
-    cursor = conexion.cursor()
-    cursor.execute("SELECT stock, precio FROM productos WHERE nombre = ?", (nombre_producto.lower(),))
-    resultado = cursor.fetchone()
-    conexion.close()
-    if resultado:
-        return f"Stock: {resultado[0]} unidades, Precio: ${resultado[1]}"
-    return "Producto no encontrado"
+    try:
+        conexion = sqlite3.connect("semana-5-6-backend-ml/inventario.db")
+        cursor = conexion.cursor()
+        cursor.execute("SELECT stock, precio FROM productos WHERE nombre = ?", (nombre_producto.lower(),))
+        resultado = cursor.fetchone()
+        conexion.close()
+
+        if resultado:
+            return f"Stock: {resultado[0]} unidades, Precio: ${resultado[1]}"
+        else:
+            return f"ERROR: el producto '{nombre_producto}' no existe en el inventario"
+
+    except sqlite3.Error as error:
+        return f"ERROR: no se pudo consultar la base de datos ({error})"
+
 
 def producto_mas_barato_con_stock():
-    conexion = sqlite3.connect("semana-5-6-backend-ml/inventario.db")
-    cursor = conexion.cursor()
-    cursor.execute("SELECT nombre, precio FROM productos WHERE stock > 0 ORDER BY precio ASC LIMIT 1")
-    resultado = cursor.fetchone()
-    conexion.close()
-    if resultado:
-        return f"Producto más barato con stock: {resultado[0]}, precio: ${resultado[1]}"
-    return "No hay productos con stock disponible"
+    try:
+        conexion = sqlite3.connect("semana-5-6-backend-ml/inventario.db")
+        cursor = conexion.cursor()
+        cursor.execute("SELECT nombre, precio FROM productos WHERE stock > 0 ORDER BY precio ASC LIMIT 1")
+        resultado = cursor.fetchone()
+        conexion.close()
+
+        if resultado:
+            return f"Producto más barato con stock: {resultado[0]}, precio: ${resultado[1]}"
+        else:
+            return "ERROR: no hay productos con stock disponible en este momento"
+
+    except sqlite3.Error as error:
+        return f"ERROR: no se pudo consultar la base de datos ({error})"
+
 
 def calcular_descuento(tipo_cliente, producto):
-    descuentos_base = {"frecuente": 15, "nuevo": 0, "vip": 25}
-    porcentaje = descuentos_base.get(tipo_cliente.lower(), 0)
-    if producto.lower() == "mouse":
-        porcentaje += 5
-    return f"Descuento aplicable para {producto}: {porcentaje}%"
+    try:
+        descuentos_base = {"frecuente": 15, "nuevo": 0, "vip": 25}
+
+        if tipo_cliente.lower() not in descuentos_base:
+            return f"ERROR: tipo de cliente '{tipo_cliente}' no reconocido. Debe ser: frecuente, nuevo o vip"
+
+        porcentaje = descuentos_base[tipo_cliente.lower()]
+
+        if producto.lower() == "mouse":
+            porcentaje += 5
+
+        return f"Descuento aplicable para {producto}: {porcentaje}%"
+
+    except Exception as error:
+        return f"ERROR: no se pudo calcular el descuento ({error})"
 
 # ════════════════════════════════════════
 # PARTE 2: Descripción de las 3 Tools para Claude
