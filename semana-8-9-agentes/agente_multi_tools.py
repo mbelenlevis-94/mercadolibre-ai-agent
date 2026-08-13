@@ -3,6 +3,7 @@
 
 import os
 import sqlite3
+from datetime import datetime
 from dotenv import load_dotenv
 from anthropic import Anthropic
 
@@ -12,6 +13,28 @@ cliente = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 # ════════════════════════════════════════
 # PARTE 1: Las funciones reales (Tools)
 # ════════════════════════════════════════
+
+def registrar_log(pregunta, vuelta, tool_usada, argumentos, resultado):
+    conexion = sqlite3.connect("semana-5-6-backend-ml/inventario.db")
+    cursor = conexion.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS agente_logs (
+            id INTEGER PRIMARY KEY,
+            pregunta TEXT,
+            vuelta INTEGER,
+            tool_usada TEXT,
+            argumentos TEXT,
+            resultado TEXT,
+            fecha TEXT
+        )
+    """)
+    fecha_actual = datetime.now().strftime("%Y-%m-%d %H:%M")
+    cursor.execute(
+        "INSERT INTO agente_logs (pregunta, vuelta, tool_usada, argumentos, resultado, fecha) VALUES (?, ?, ?, ?, ?, ?)",
+        (pregunta, vuelta, tool_usada, str(argumentos), resultado, fecha_actual)
+    )
+    conexion.commit()
+    conexion.close()
 
 def consultar_stock(nombre_producto):
     try:
@@ -138,6 +161,7 @@ def ejecutar_agente(mensaje_usuario):
         if respuesta.stop_reason != "tool_use":
             print(f"\n✅ Respuesta final del agente:")
             print(respuesta.content[0].text)
+            registrar_log(mensaje_usuario, vuelta, "N/A", "N/A", respuesta.content[0].text)
             return respuesta.content[0].text
 
         historial.append({"role": "assistant", "content": respuesta.content})
@@ -148,6 +172,10 @@ def ejecutar_agente(mensaje_usuario):
                 print(f"   - Tool pedida: {bloque.name}({bloque.input})")
                 resultado = ejecutar_tool(bloque.name, bloque.input)
                 print(f"   - Resultado: {resultado}")
+
+                # LÍNEA NUEVA: guardamos este paso en el log
+                registrar_log(mensaje_usuario, vuelta, bloque.name, bloque.input, resultado)
+
                 resultados_tools.append({
                     "type": "tool_result",
                     "tool_use_id": bloque.id,
