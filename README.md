@@ -1,62 +1,121 @@
-# MercadoLibre AI Agent - Learning Journey
+🤖 Mercado Libre AI Agent — Agente de Atención al Cliente con IA
 
-**Objetivo:** Aprender Agentes IA en Python para trabajar en MercadoLibre.
+Programa intensivo autodidacta de 10 semanas: desde Python básico hasta un Agente de IA funcional con Claude API, aplicado a un caso real de e-commerce.
 
-## 📊 Plan: 10 Semanas
+📋 Descripción
 
-| Semana | Tema | Estado |
-|--------|------|--------|
-| 1-2 | Python + Agentes Básicos | ⏳ En progreso |
-| 3-4 | Datos + APIs | ⏳ Próximo |
-| 5-6 | Backend + ML | ⏳ Próximo |
-| 7 | Claude API | ⏳ Próximo |
-| 8-9 | Agentes IA Complejos | ⏳ Próximo |
-| 10 | Capstone | ⏳ Próximo |
+Este repositorio documenta el recorrido completo de aprendizaje y el proyecto final: un agente conversacional de atención al cliente construido con la API de Claude (Anthropic), capaz de:
 
-## 🚀 Cómo ejecutar
+Consultar stock y precios en tiempo real desde una base de datos SQLite
+Calcular descuentos aplicando reglas de negocio (tipo de cliente, tope máximo en pesos)
+Detectar reclamos críticos por palabras clave y reincidencia del cliente
+Decidir por sí mismo qué herramientas usar y en qué orden, según la consulta recibida
+Registrar un historial auditable de cada decisión tomada (logging persistente)
+Responder vía API REST (Flask), lista para integrarse con cualquier cliente
 
-```bash
-# Activar ambiente
-venv\Scripts\activate
+El proyecto está construido sobre datos y procesos reales de e-commerce (Mercado Libre, Tienda Nube), inspirados en la operación diaria de Torque Surf Shop.
 
-# Ejecutar un script
-python semana-1-python-basics/ejercicio_1_variables.py
-```
+🛠️ Stack Tecnológico
+Categoría	Herramientas
+Lenguaje	Python
+IA / Agentes	Claude API (Anthropic) — Tool Use / Function Calling
+Backend	Flask
+Base de datos	SQLite
+Datos	Pandas, openpyxl
+Machine Learning	scikit-learn (DecisionTreeClassifier)
+Otros	python-dotenv, requests
+🏗️ Arquitectura del Agente Final
+Cliente (HTTP POST) escribe una consulta
+              │
+              ▼
+      Flask → /consultar
+              │
+              ▼
+     Agente (Claude API + Tools)
+              │
+      ¿necesita más datos?
+        ┌─────┴─────┐
+       Sí            No
+        │             │
+        ▼             ▼
+   Ejecuta Tool    Responde directo
+        │
+        ▼
+  SQLite (productos, reclamos)
+        │
+        ▼
+  Resultado → vuelve a Claude
+        │
+        ▼
+  Se repite hasta stop_reason = "end_turn"
+        │
+        ▼
+  Respuesta final + log guardado (agente_logs)
 
-## 📚 Estructura
+Tools disponibles:
 
-- `semana-X/` - Proyectos por semana
-- `docs/` - Documentación
-- `LEARNING_LOG.md` - Diario de aprendizaje
+consultar_stock(nombre_producto) — stock y precio de un producto
+calcular_descuento(tipo_cliente, producto, precio) — descuento según cliente, con tope máximo de $3.000
+consultar_historial_reclamos(cliente_id, reclamo_nuevo) — detecta reclamos críticos (palabras clave o reincidencia ≥3)
+🚀 Cómo ejecutarlo
+bash
+# 1. Clonar el repositorio
+git clone <url-del-repo>
+cd mercadolibre-ai-agent
 
-## 🎯 Objetivo
+# 2. Crear y activar entorno virtual
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Mac/Linux
 
-Portfolio GitHub profesional + Habilidades MercadoLibre.
-## Martes - Semana 3-4 (cierre del día)
+# 3. Instalar dependencias
+pip install -r requirements.txt
 
-### 🎯 Completado
-- ✅ Reporte Integrado: combinación de Excel + API en un solo análisis
-- ✅ Validación: 7/10 ✅
+# 4. Crear archivo .env con tu API key de Anthropic
+echo ANTHROPIC_API_KEY=sk-ant-tu-key-aqui > .env
 
-### 📚 Conceptos aprendidos
-| Concepto | Comprensión |
-|----------|-------------|
-| Múltiples fuentes de datos → misma estructura de salida | 9/10 ✅ |
-| Funciones que devuelven diccionarios uniformes | 7/10 ✅ |
-| Por qué separar lógica en funciones (reutilización, aislamiento de errores) | 6/10 ✅ |
-| Extensibilidad: agregar fuente nueva sin tocar las existentes | 6/10 ✅ |
+# 5. Inicializar la base de datos del agente
+python semana-8-9-agentes/inicializar_agente_db.py
 
-### 💻 Archivos creados
-- semana-3-4-datos-apis/reporte_integrado.py
-- semana-3-4-datos-apis/reporte_integrado.csv (generado)
+# 6. Levantar el servidor del agente
+python semana-8-9-agentes/agente_atencion_cliente.py
 
-### 📊 Commits realizados
-1. git commit -m "Reporte Integrado: combinacion de Excel y API en un solo analisis con Pandas"
+Probar el agente (con el servidor corriendo, desde otra terminal):
 
-### 🧠 Observaciones
-- Terminó de consolidar la duda de la mañana: entendió con claridad que Excel y API convergen en la misma estructura de datos una vez procesados
-- Punto a reforzar: el "por qué" de separar código en funciones va más allá del orden visual — se relaciona con reutilización, aislamiento de errores y extensibilidad (conecta con Open/Closed de Semana 2)
+bash
+curl -X POST http://127.0.0.1:5000/consultar \
+  -H "Content-Type: application/json" \
+  -d "{\"mensaje\": \"Tenes stock de mouse?\"}"
+📚 Recorrido de aprendizaje — 10 semanas
+Semana	Tema	Estado
+1	Python fundamentals + agentes básicos (PEAS, OOP inicial)	✅ Completa
+2	OOP avanzado: Herencia, Polimorfismo, Encapsulación, Abstracción	✅ Completa
+3-4	Datos + APIs: Pandas, limpieza de datos reales, requests	✅ Completa
+5-6	Backend + ML: Flask, SQLite, scikit-learn	✅ Completa
+7	Claude API + Prompting: roles, few-shot, iteración	✅ Completa
+8-9	Agentes IA profesionales: Tools, Function Calling, Logging	✅ Completa
+10	Capstone: Polish, Portfolio, Postulación	✅ Completa
 
-### 💪 Motivación
-⭐⭐⭐⭐⭐ (9/10)
-Porque: cerró un día extenso (3 proyectos: Product Analyzer, API Explorer, Reporte Integrado) integrando fuentes de datos reales y externas en un solo flujo coherente.
+Ver LEARNING_LOG.md para el detalle día por día, incluyendo errores reales encontrados y cómo se resolvieron.
+
+📁 Estructura del repositorio
+mercadolibre-ai-agent/
+├── semana-1-python-basics/       → Fundamentos de Python, primer clasificador
+├── semana-2-agentes-basicos/     → OOP: Herencia, Polimorfismo, Encapsulación
+├── semana-3-4-datos-apis/        → Pandas, limpieza de datos reales, APIs externas
+├── semana-5-6-backend-ml/        → Flask, SQLite, Machine Learning, Recommender API
+├── semana-7-claude-api/          → Primeros pasos con Claude API y prompting
+├── semana-8-9-agentes/           → Agente final: Tools, logging, Flask (proyecto capstone)
+├── semana-10-capstone/           → Documentación y cierre del portfolio
+├── LEARNING_LOG.md               → Diario de aprendizaje semana a semana
+├── requirements.txt              → Dependencias del proyecto
+└── README.md                     → Este archivo
+💡 Aprendizajes destacados
+Diseño de Tools determina el comportamiento del agente: si dos herramientas no dependen entre sí, Claude las ejecuta en paralelo; si una necesita el resultado de la otra, las ejecuta en cadena — el número de "vueltas" del agente no es fijo, se adapta según las dependencias reales entre las funciones.
+Auditoría crítica de sistemas propios: durante el desarrollo se detectaron y corrigieron bugs reales (un modelo de ML con datos de entrenamiento insuficientes, una regla de descuento con validación silenciosa incorrecta), aplicando siempre verificación empírica antes de confiar en un resultado.
+Manejo de errores como parte del diseño, no como añadido: cada Tool devuelve mensajes de error como texto ("ERROR: ...") en vez de interrumpir el programa, permitiendo que el agente siga la conversación con normalidad incluso ante datos inválidos.
+👤 Autora
+
+María Belén Levis — Profesional en gestión operativa y e-commerce (Mercado Libre, Tienda Nube), en transición hacia roles de Análisis de Datos y Gestión en el ecosistema tecnológico.
+
+📧 m.belenlevis@gmail.com
