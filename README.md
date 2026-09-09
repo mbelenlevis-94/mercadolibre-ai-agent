@@ -86,6 +86,14 @@ bash
 curl -X POST http://127.0.0.1:5000/consultar \
   -H "Content-Type: application/json" \
   -d "{\"mensaje\": \"Tenes stock de mouse?\"}"
+
+## 📸 Demo
+
+Ejemplo real: consulta de stock + cálculo de descuento VIP con tope máximo aplicado — el agente resuelve la tarea en 3 pasos, decidiendo por sí mismo qué herramientas necesita:
+
+![Demo del agente](docs/screenshots/caso_teclado_descuento_vip.png)
+
+
 📚 Recorrido de aprendizaje — 10 semanas
 Semana	Tema	Estado
 1	Python fundamentals + agentes básicos (PEAS, OOP inicial)	✅ Completa
@@ -116,6 +124,6 @@ Auditoría crítica de sistemas propios: durante el desarrollo se detectaron y c
 Manejo de errores como parte del diseño, no como añadido: cada Tool devuelve mensajes de error como texto ("ERROR: ...") en vez de interrumpir el programa, permitiendo que el agente siga la conversación con normalidad incluso ante datos inválidos.
 👤 Autora
 
-María Belén Levis — Profesional en gestión operativa y e-commerce (Mercado Libre, Tienda Nube), en transición hacia roles de Análisis de Datos y Gestión en el ecosistema tecnológico.
+María Belén Levis — Gestión operativa y e-commerce (Mercado Libre, Tienda Nube), en transición hacia roles de Análisis de Datos y Gestión en el ecosistema tecnológico.
 
 📧 m.belenlevis@gmail.com
