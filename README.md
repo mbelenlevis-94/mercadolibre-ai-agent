@@ -75,7 +75,7 @@ Cliente (HTTP POST) escribe una consulta
 
 ```bash
 # 1. Clonar el repositorio
-git clone <url-del-repo>
+git clone https://github.com/mbelenlevis-94/mercadolibre-ai-agent.git
 cd mercadolibre-ai-agent
 
 # 2. Crear y activar entorno virtual
