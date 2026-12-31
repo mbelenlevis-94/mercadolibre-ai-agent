@@ -157,7 +157,7 @@ mercadolibre-ai-agent/
 
 ## 👤 Autora
 
-**María Belén Levis** — Profesional en gestión operativa y e-commerce (Mercado Libre, Tienda Nube), en transición hacia roles de Análisis de Datos y Gestión en el ecosistema tecnológico.
+**María Belén Levis** — Profesional en gestión operativa y e-commerce (Mercado Libre, Tienda Nube), en transición hacia roles de Gestión en el ecosistema tecnológico.
 
 Desarrollado de forma autodidacta, con asistencia de Claude (Anthropic) para la
 implementación.
